@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Send feedback about Readify." />
+  <title>Readify | Feedback</title>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<div class="auth-backdrop" id="authBackdrop" hidden></div>
+
+<dialog class="auth-dialog" id="authDialog" aria-labelledby="authTitle">
+  <div class="auth-head">
+    <h2 id="authTitle">Login</h2>
+    <button class="icon-btn" id="authClose" type="button" aria-label="Close">✕</button>
+  </div>
+
+  <div class="auth-body">
+    <form id="loginForm" novalidate>
+      <label class="label" for="loginName">Name</label>
+      <input id="loginName" type="text" placeholder="Your name" required />
+
+      <label class="label" for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" placeholder="you@example.com" required />
+
+      <p class="muted small" id="authMsg" role="status" aria-live="polite"></p>
+
+      <div class="form-actions">
+        <button type="submit" id="loginSubmitBtn">Login</button>
+        <button type="button" id="logoutBtn" hidden>Logout</button>
+      </div>
+    </form>
+
+    <p class="muted small" style="margin:10px 0 0;">
+      Demo login only (saved in your browser using localStorage).
+    </p>
+  </div>
+</dialog>
+
+
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="index.html">Readify</a>
+
+      <button class="nav-toggle" id="navToggle"
+        aria-label="Open menu" aria-controls="navMenu" aria-expanded="false" type="button">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="explorer.html">Book Explorer</a></li>
+        <li><a class="nav-link" href="tracker.html">Tracker</a></li>
+        <li><a class="nav-link" href="recommender.html">Recommender</a></li>
+        <li><a class="nav-link" href="flow.html">Reading Flow</a></li>
+        <li><a class="nav-link" href="feedback.html">Feedback</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-pill" id="loginOpen" type="button" aria-haspopup="dialog">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span id="loginLabel">Login</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <header class="page-head">
+      <h1>Feedback</h1>
+      <p class="muted">Tell us what you think. Your feedback is saved locally in your browser.</p>
+    </header>
+
+    <section class="feedback-layout">
+
+      <!-- Form -->
+      <section class="card" style="padding:16px;">
+        <h2>Send Feedback</h2>
+
+        <form id="feedbackForm" novalidate>
+          <label class="label" for="fbName">Name</label>
+          <input id="fbName" type="text" placeholder="Your name" required />
+
+          <label class="label" for="fbEmail">Email</label>
+          <input id="fbEmail" type="email" placeholder="you@example.com" required />
+
+          <label class="label" for="fbRating">Rating</label>
+          <select id="fbRating" required>
+            <option value="">Select rating</option>
+            <option value="5">★★★★★ (5)</option>
+            <option value="4">★★★★☆ (4)</option>
+            <option value="3">★★★☆☆ (3)</option>
+            <option value="2">★★☆☆☆ (2)</option>
+            <option value="1">★☆☆☆☆ (1)</option>
+          </select>
+
+          <label class="label" for="fbMessage">Message</label>
+          <textarea id="fbMessage" rows="6" placeholder="Write at least 10 characters..." required></textarea>
+
+          <div class="form-actions">
+            <button type="submit">Submit</button>
+            <button type="button" id="fbResetBtn">Reset</button>
+          </div>
+
+          <p class="muted small" id="fbMsg" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- Recent feedback -->
+      <section class="card" style="padding:16px;">
+        <h2>Recent Feedback</h2>
+        <p class="muted small">This list is stored in localStorage.</p>
+
+        <div id="fbEmpty" class="muted">No feedback yet.</div>
+        <ul id="fbList" class="feedback-list"></ul>
+
+        <div class="form-actions" style="margin-top:12px;">
+          <button type="button" id="fbClearBtn">Clear All</button>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="card faq" style="padding:16px; margin-top:16px;">
+      <h2>FAQ</h2>
+      <p class="muted small">Click a question to expand the answer.</p>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          How does Readify save my data?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" hidden>
+          <p class="muted">Readify stores some features (like reading list, tracker data, and feedback) in your browser using localStorage.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          Will my data sync to another device?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" hidden>
+          <p class="muted">No. localStorage is saved only in the current browser/device.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          Why can’t I see some book covers?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" hidden>
+          <p class="muted">If a cover file is missing or the filename/path is wrong, the image will not load. Check your covers folder and data.js paths.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          How do I reset everything?
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a" hidden>
+          <p class="muted">Use the “Clear” buttons on each page (Reading List, Flow History, Feedback, etc.) to remove saved items.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="muted">© <span id="year"></span> Readify</p>
+
+      <form id="newsletterForm" class="newsletter" autocomplete="on" novalidate>
+        <label class="sr-only" for="newsletterEmail">Email</label>
+        <input id="newsletterEmail" type="email" placeholder="Email for newsletter" required />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </footer>
+
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/nav.js"></script>
+  <script defer src="js/site.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/feedback.js"></script>
+</body>
+</html>

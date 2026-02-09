@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Explore books by genre, author, and title with detailed popups." />
+  <title>Readify | Book Explorer</title>
+
+  <link rel="icon" href="assets/icons/favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<div class="auth-backdrop" id="authBackdrop" hidden></div>
+
+<dialog class="auth-dialog" id="authDialog" aria-labelledby="authTitle">
+  <div class="auth-head">
+    <h2 id="authTitle">Login</h2>
+    <button class="icon-btn" id="authClose" type="button" aria-label="Close">✕</button>
+  </div>
+
+  <div class="auth-body">
+    <form id="loginForm" novalidate>
+      <label class="label" for="loginName">Name</label>
+      <input id="loginName" type="text" placeholder="Your name" required />
+
+      <label class="label" for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" placeholder="you@example.com" required />
+
+      <p class="muted small" id="authMsg" role="status" aria-live="polite"></p>
+
+      <div class="form-actions">
+        <button type="submit" id="loginSubmitBtn">Login</button>
+        <button type="button" id="logoutBtn" hidden>Logout</button>
+      </div>
+    </form>
+
+    <p class="muted small" style="margin:10px 0 0;">
+      Demo login only (saved in your browser using localStorage).
+    </p>
+  </div>
+</dialog>
+
+
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="index.html">Readify</a>
+
+      <button class="nav-toggle" id="navToggle"
+        aria-label="Open menu" aria-controls="navMenu" aria-expanded="false" type="button">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="explorer.html">Book Explorer</a></li>
+        <li><a class="nav-link" href="tracker.html">Tracker</a></li>
+        <li><a class="nav-link" href="recommender.html">Recommender</a></li>
+        <li><a class="nav-link" href="flow.html">Reading Flow</a></li>
+        <li><a class="nav-link" href="feedback.html">Feedback</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-pill" id="loginOpen" type="button" aria-haspopup="dialog">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span id="loginLabel">Login</span>
+        </button>
+      </div>
+
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+
+  <header class="page-head">
+    <h1>Book <span class="accent-text">Explorer</span></h1>
+    <p class="muted">Search, filter, and open a book to view details, sequels/prequels, and ratings.</p>
+  </header>
+
+  <section class="filters card" aria-label="Book filters">
+    <div class="filters-grid">
+      <div>
+        <label class="label" for="searchInput">Search</label>
+        <input id="searchInput" type="text" placeholder="Search by title or author..." autocomplete="off" />
+      </div>
+
+      <div>
+        <label class="label" for="genreSelect">Genre</label>
+        <select id="genreSelect">
+          <option value="all">All</option>
+        </select>
+      </div>
+
+      <div class="filters-actions">
+        <button type="button" id="clearBtn">Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="results-bar">
+    <p class="muted"><span id="resultCount">0</span> books shown</p>
+  </section>
+
+  <section id="cardsGrid" class="cards-grid" aria-label="Book list">
+    <!-- cards injected by JS -->
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+
+  <dialog class="modal" id="bookModal" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="modalTitle">Book Title</h2>
+        <p class="muted" id="modalSub">Author • Genre • Pages</p>
+      </div>
+      <button type="button" class="icon-btn" id="closeModal" aria-label="Close modal">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-left">
+        <img id="modalCover" class="modal-cover" src="" alt="" />
+      </div>
+
+      <div class="modal-right">
+        <h3>Synopsis</h3>
+        <p class="muted" id="modalSynopsis"></p>
+
+        <div class="series-grid">
+          <div>
+            <h3>Prequels</h3>
+            <ul id="modalPrequels" class="list"></ul>
+          </div>
+          <div>
+            <h3>Sequels</h3>
+            <ul id="modalSequels" class="list"></ul>
+          </div>
+        </div>
+
+        <h3>Ratings</h3>
+        <div class="table-wrap">
+          <table class="ratings-table" aria-label="Ratings table">
+            <thead>
+              <tr>
+                <th>Source</th>
+                <th>Rating</th>
+                <th>Review</th>
+              </tr>
+            </thead>
+            <tbody id="modalRatings">
+              <!-- rows injected -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="saveViewedBtn">Save as Viewed</button>
+          <p class="muted small" id="viewedMsg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+</main>
+
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="muted">© <span id="year"></span> Readify</p>
+
+      <form id="newsletterForm" class="newsletter" autocomplete="on" novalidate>
+        <label class="sr-only" for="newsletterEmail">Email</label>
+        <input id="newsletterEmail" type="email" placeholder="Email for newsletter" required />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </footer>
+
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/nav.js"></script>
+  <script defer src="js/site.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/explorer.js"></script>
+</body>
+</html>

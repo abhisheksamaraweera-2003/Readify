@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Get book recommendations based on your preferences." />
+  <title>Readify | Recommender</title>
+
+  <link rel="icon" href="assets/icons/favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<div class="auth-backdrop" id="authBackdrop" hidden></div>
+
+<dialog class="auth-dialog" id="authDialog" aria-labelledby="authTitle">
+  <div class="auth-head">
+    <h2 id="authTitle">Login</h2>
+    <button class="icon-btn" id="authClose" type="button" aria-label="Close">✕</button>
+  </div>
+
+  <div class="auth-body">
+    <form id="loginForm" novalidate>
+      <label class="label" for="loginName">Name</label>
+      <input id="loginName" type="text" placeholder="Your name" required />
+
+      <label class="label" for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" placeholder="you@example.com" required />
+
+      <p class="muted small" id="authMsg" role="status" aria-live="polite"></p>
+
+      <div class="form-actions">
+        <button type="submit" id="loginSubmitBtn">Login</button>
+        <button type="button" id="logoutBtn" hidden>Logout</button>
+      </div>
+    </form>
+
+    <p class="muted small" style="margin:10px 0 0;">
+      Demo login only (saved in your browser using localStorage).
+    </p>
+  </div>
+</dialog>
+
+
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="index.html">Readify</a>
+
+      <button class="nav-toggle" id="navToggle"
+        aria-label="Open menu" aria-controls="navMenu" aria-expanded="false" type="button">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="explorer.html">Book Explorer</a></li>
+        <li><a class="nav-link" href="tracker.html">Tracker</a></li>
+        <li><a class="nav-link" href="recommender.html">Recommender</a></li>
+        <li><a class="nav-link" href="flow.html">Reading Flow</a></li>
+        <li><a class="nav-link" href="feedback.html">Feedback</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-pill" id="loginOpen" type="button" aria-haspopup="dialog">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span id="loginLabel">Login</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+
+    <header class="page-head">
+      <h1>Recommender</h1>
+      <p class="muted">Choose your preferences and get a book recommendation from our collection.</p>
+    </header>
+
+    <section class="reco-layout">
+
+      <!-- Preferences -->
+      <section class="card" style="padding:16px;">
+        <h2>Your Preferences</h2>
+
+        <div class="reco-grid">
+
+          <div>
+            <label class="label" for="recoGenre">Genre</label>
+            <select id="recoGenre">
+              <option value="all">All</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="label" for="recoLength">Length</label>
+            <select id="recoLength">
+              <option value="all">All</option>
+              <option value="short">Short (≤200 pages)</option>
+              <option value="medium">Medium (201–400 pages)</option>
+              <option value="long">Long (401+ pages)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="label" for="recoMood">Mood</label>
+            <select id="recoMood">
+              <option value="any">Any</option>
+              <option value="cozy">Cozy</option>
+              <option value="serious">Serious</option>
+              <option value="adventurous">Adventurous</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="pickBtn">Pick a Book</button>
+          <button type="button" id="surpriseBtn">Surprise Me</button>
+          <button type="button" id="clearRecoBtn">Clear</button>
+        </div>
+
+        <p class="muted small" id="recoMsg" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- Recommendation -->
+      <section class="card" style="padding:16px;" aria-label="Recommendation output">
+        <h2>Recommendation</h2>
+
+        <div id="recoEmpty" class="muted">Pick your preferences and click “Pick a Book”.</div>
+
+        <article id="recoCard" class="reco-card" hidden>
+          <img id="recoCover" class="reco-cover" src="" alt="" />
+          <div>
+            <h3 id="recoTitle">Title</h3>
+            <p class="muted" id="recoMeta">Author • Genre • Pages</p>
+            <p class="muted" id="recoSynopsis"></p>
+
+            <div class="reco-actions">
+              <button type="button" id="saveListBtn">Save to Reading List</button>
+              <button type="button" id="openExplorerBtn">Open in Explorer</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </section>
+
+    <!-- Reading List -->
+    <section class="card list-section" style="padding:16px;">
+      <h2>Your Reading List</h2>
+      <p class="muted small">Saved in your browser (localStorage).</p>
+
+      <div id="listEmpty" class="muted">No saved books yet.</div>
+      <ul id="readingList" class="reading-list"></ul>
+
+      <div class="form-actions">
+        <button type="button" id="clearListBtn">Clear List</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="muted">© <span id="year"></span> Readify</p>
+
+      <form id="newsletterForm" class="newsletter" autocomplete="on" novalidate>
+        <label class="sr-only" for="newsletterEmail">Email</label>
+        <input id="newsletterEmail" type="email" placeholder="Email for newsletter" required />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </footer>
+
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/nav.js"></script>
+  <script defer src="js/site.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/recommender.js"></script>
+</body>
+</html>
+

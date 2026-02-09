@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Track your reading progress and estimate when you will finish." />
+  <title>Readify | Tracker</title>
+
+  <link rel="icon" href="assets/icons/favicon.ico" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<div class="auth-backdrop" id="authBackdrop" hidden></div>
+
+<dialog class="auth-dialog" id="authDialog" aria-labelledby="authTitle">
+  <div class="auth-head">
+    <h2 id="authTitle">Login</h2>
+    <button class="icon-btn" id="authClose" type="button" aria-label="Close">✕</button>
+  </div>
+
+  <div class="auth-body">
+    <form id="loginForm" novalidate>
+      <label class="label" for="loginName">Name</label>
+      <input id="loginName" type="text" placeholder="Your name" required />
+
+      <label class="label" for="loginEmail">Email</label>
+      <input id="loginEmail" type="email" placeholder="you@example.com" required />
+
+      <p class="muted small" id="authMsg" role="status" aria-live="polite"></p>
+
+      <div class="form-actions">
+        <button type="submit" id="loginSubmitBtn">Login</button>
+        <button type="button" id="logoutBtn" hidden>Logout</button>
+      </div>
+    </form>
+
+    <p class="muted small" style="margin:10px 0 0;">
+      Demo login only (saved in your browser using localStorage).
+    </p>
+  </div>
+</dialog>
+
+
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="index.html">Readify</a>
+
+      <button class="nav-toggle" id="navToggle"
+        aria-label="Open menu" aria-controls="navMenu" aria-expanded="false" type="button">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="explorer.html">Book Explorer</a></li>
+        <li><a class="nav-link" href="tracker.html">Tracker</a></li>
+        <li><a class="nav-link" href="recommender.html">Recommender</a></li>
+        <li><a class="nav-link" href="flow.html">Reading Flow</a></li>
+        <li><a class="nav-link" href="feedback.html">Feedback</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-pill" id="loginOpen" type="button" aria-haspopup="dialog">
+        <span class="icon" aria-hidden="true">👤</span>
+        <span id="loginLabel">Login</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+
+  <header class="page-head">
+    <h1>Tracker</h1>
+    <p class="muted">Enter your book details to calculate progress and an estimated finish date.</p>
+  </header>
+
+  <section class="tracker-layout">
+    <!-- Form -->
+    <form id="trackerForm" class="card tracker-form" novalidate>
+      <h2>Reading Details</h2>
+
+      <label class="label" for="bookName">Book name (optional)</label>
+      <input id="bookName" type="text" placeholder="e.g., Dune" />
+
+      <label class="label" for="totalPages">Total pages</label>
+      <input id="totalPages" type="number" min="1" step="1" required placeholder="e.g., 300" />
+
+      <label class="label" for="pagesRead">Pages read so far</label>
+      <input id="pagesRead" type="number" min="0" step="1" required placeholder="e.g., 120" />
+
+      <label class="label" for="pagesPerDay">Reading speed (pages per day)</label>
+      <input id="pagesPerDay" type="number" min="1" step="1" required placeholder="e.g., 20" />
+
+      <div class="form-actions">
+        <button type="submit">Calculate</button>
+        <button type="button" id="resetBtn">Reset</button>
+      </div>
+
+      <p class="muted small" id="formMsg" role="status" aria-live="polite"></p>
+    </form>
+
+    <!-- Results -->
+    <section class="card tracker-results" aria-label="Progress results">
+      <h2>Results</h2>
+
+      <div class="stats">
+        <div class="stat">
+          <p class="muted">Progress</p>
+          <p class="big" id="progressPct">0%</p>
+        </div>
+
+        <div class="stat">
+          <p class="muted">Remaining pages</p>
+          <p class="big" id="remainingPages">0</p>
+        </div>
+
+        <div class="stat">
+          <p class="muted">Days left</p>
+          <p class="big" id="daysLeft">—</p>
+        </div>
+
+        <div class="stat">
+          <p class="muted">Estimated finish date</p>
+          <p class="big" id="finishDate">—</p>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" aria-label="Progress bar">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+        <p class="muted small" id="savedMsg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </section>
+
+</main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="muted">© <span id="year"></span> Readify</p>
+
+      <form id="newsletterForm" class="newsletter" autocomplete="on" novalidate>
+        <label class="sr-only" for="newsletterEmail">Email</label>
+        <input id="newsletterEmail" type="email" placeholder="Email for newsletter" required />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </footer>
+
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/nav.js"></script>
+  <script defer src="js/site.js"></script>
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/tracker.js"></script>
+</body>
+</html>
